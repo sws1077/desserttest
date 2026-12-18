@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나와 닮은 디저트 테스트</title>
+<meta name="description" content="기분 푸는 방법, 카페 메뉴 고르는 습관으로 알아보는 나와 닮은 디저트. 질문 10개, 2분이면 끝나요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sws1077.github.io/desserttest/">
+<meta property="og:title" content="나와 닮은 디저트 테스트">
+<meta property="og:description" content="기분 푸는 방법으로 보는 나와 닮은 디저트. 질문 10개, 2분이면 끝나요.">
+<meta property="og:image" content="https://sws1077.github.io/desserttest/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fff1f5">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Pretendard',-apple-system,'맑은 고딕',sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:root{--bg:#fff1f5;--card:#ffffff;--ink:#43202c;--sub:#8e6375;--line:#f5d3df;--main:#c4335f;--onmain:#ffffff;--accent:#c4335f;--pick:#ffe0ea;--tag:#ffdbe7;--tagink:#a92a52;--soft:#fff7fa;--dot:#e0517f}
+.wrap{max-width:460px;margin:0 auto;min-height:100vh;padding:28px 20px 40px;display:flex;flex-direction:column}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:17px;font-size:17px;font-weight:700;text-align:center;min-height:52px}
+.btn-main{background:var(--main);color:var(--onmain)}
+.btn-sub{background:transparent;color:var(--ink);border:1.5px solid var(--line);margin-top:10px}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:20px;background:var(--tag);color:var(--tagink);margin-bottom:16px}
+h1{font-size:32px;line-height:1.25;letter-spacing:-.5px;font-weight:800;margin-bottom:12px;word-break:keep-all}
+.lead{font-size:16px;line-height:1.65;color:var(--sub);margin-bottom:24px;word-break:keep-all}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.sw{width:64px;height:64px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 6px 16px -6px var(--c)}
+.meta{font-size:13px;color:var(--sub);text-align:center;margin-top:12px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.back{border:0;background:none;font-size:22px;color:var(--sub);width:44px;height:44px;margin-left:-12px}
+.prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--main);border-radius:3px;transition:width .25s}
+.cnt{font-size:13px;color:var(--sub);min-width:40px;text-align:right}
+.qn{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:10px}
+.qt{font-size:23px;line-height:1.42;font-weight:800;margin-bottom:26px;word-break:keep-all}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:17px 18px;font-size:16px;line-height:1.45;text-align:left;word-break:keep-all;min-height:54px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt.pick{border-color:var(--accent);background:var(--pick)}
+.rl{font-size:14px;color:var(--sub);text-align:center;margin-bottom:10px}
+.hero{border-radius:28px;padding:32px 22px 28px;text-align:center;margin-bottom:14px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--c) 45%,#fff),var(--card) 75%);border:1px solid var(--line)}
+.orb{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:84px;background:radial-gradient(circle,#fff 0%,color-mix(in srgb,var(--c) 60%,#fff) 55%,var(--c) 100%);box-shadow:0 14px 36px -12px var(--c);animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.rn{font-size:30px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
+.rline{font-size:16px;font-weight:600;color:var(--accent);word-break:keep-all}
+.box{background:var(--card);border-radius:18px;padding:20px 22px;margin-bottom:12px;border:1px solid var(--line)}
+.box h3{font-size:14px;color:var(--sub);font-weight:600;margin-bottom:10px}
+.box p{font-size:15.5px;line-height:1.75;word-break:keep-all}
+.box p+p{margin-top:8px}
+.box ul{list-style:none}
+.box li{font-size:15px;line-height:1.6;padding-left:15px;position:relative;word-break:keep-all}
+.box li+li{margin-top:4px}
+.box li:before{content:'';position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--dot)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pair div{border-radius:16px;padding:14px 10px;text-align:center;background:var(--soft)}
+.pair b{display:block;font-size:12px;color:var(--sub);font-weight:600;margin-bottom:8px}
+.pair i{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;margin:0 auto 6px;font-size:24px;font-style:normal;background:var(--c)}
+.pair span{font-size:14.5px;font-weight:700}
+.all{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.all button{border:0;border-radius:16px;padding:12px 4px;background:var(--soft);color:var(--ink);font-size:12.5px;font-weight:600;line-height:1.35;word-break:keep-all;min-height:44px}
+.all button.me{outline:2px solid var(--accent)}
+.all i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;margin:0 auto 6px;font-size:19px;font-style:normal;background:var(--c)}
+.more{display:flex;flex-direction:column;gap:8px}
+.more a{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;background:var(--soft);font-size:15px;font-weight:700}
+.more a span{font-size:24px;width:30px;text-align:center}
+.more a:after{content:'›';margin-left:auto;color:var(--sub);font-size:20px}
+.foot{font-size:12px;color:var(--sub);opacity:.85;text-align:center;margin-top:26px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);max-width:calc(100% - 40px);background:#1d1b18;color:#fff;font-size:14px;line-height:1.5;padding:11px 18px;border-radius:18px;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;z-index:50}
+.toast.on{opacity:.94}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const C = {"title": "나와 닮은 디저트 테스트", "h1": "기분 푸는 방법으로 보는<br>나와 닮은 디저트", "lead": "카페 메뉴, 주말 계획, 연락 습관까지.<br>평소 내 모습에 가장 가까운 걸 골라 보세요.", "btn": "나와 닮은 디저트 찾기", "mine": "나와 닮은 디저트는", "friend": "친구와 닮은 디저트는", "browse": "이런 디저트도 있어요", "say": "내가 자주 하는 말", "good": "잘 어울리는 디저트", "bad": "살짝 안 맞는 디저트", "others": "다른 디저트 구경하기", "share": "나랑 닮은 디저트는 {n}! 너는 무슨 디저트야?", "order": ["K", "P", "D", "I", "C", "U"], "R": {"K": {"e": "🍰", "c": "#ff9fb3", "n": "딸기 케이크형", "l": "있기만 해도 분위기가 화사해지는 다정함", "d": ["좋아하는 사람에게 마음을 아낌없이 표현하는 타입이에요. 생일과 기념일은 꼭 챙겨요.", "함께 있으면 하루가 조금 더 특별해지는 사람이에요. 가끔은 나를 위한 케이크도 하나 사 주세요."], "s": ["오늘 진짜 고마웠어", "이거 너 주려고 샀어", "우리 사진 한 장 찍자"], "g": "D", "b": "I"}, "P": {"e": "🍮", "c": "#ffd966", "n": "푸딩형", "l": "말랑말랑 순하지만 속은 은근 단단한", "d": ["겉으론 조용하고 순해 보이는 타입이에요. 그런데 한번 정한 건 끝까지 지키는 단단함이 있어요.", "곁에 있으면 마음이 편안해지는 사람이에요. 서운한 건 쌓아 두지 말고 조금씩 말해 주세요."], "s": ["난 괜찮아, 천천히 해", "오늘은 집에서 쉴래", "늦었지만 답장했어"], "g": "C", "b": "I"}, "D": {"e": "🍩", "c": "#ffb07a", "n": "도넛형", "l": "어디서나 환영받는 동글동글 친근함", "d": ["누구와도 금방 친해지는 타입이에요. 모임에 가면 자연스럽게 가운데에 앉아 있어요.", "함께 있으면 편하고 즐거운 사람이에요. 모두를 챙기느라 바쁜 만큼 나만의 시간도 꼭 챙기세요."], "s": ["다 같이 먹자!", "다음엔 언제 모여?", "나 거기 알아, 같이 가자"], "g": "K", "b": "P"}, "I": {"e": "🍦", "c": "#a8dcff", "n": "아이스크림형", "l": "시원시원, 뒤끝 없는 솔직함", "d": ["할 말은 바로 하고 바로 잊는 타입이에요. 그래서 오해가 쌓일 일이 별로 없어요.", "솔직해서 믿음이 가는 사람이에요. 가끔은 한 번 더 부드럽게 말하면 마음이 더 잘 전해져요."], "s": ["그냥 솔직하게 말할게", "됐어, 다 풀렸어", "겨울에도 아이스지"], "g": "U", "b": "P"}, "C": {"e": "🍪", "c": "#d9b38c", "n": "쿠키형", "l": "꾸준하고 믿음직한 바삭함", "d": ["화려하진 않아도 늘 그 자리에 있는 타입이에요. 약속은 꼭 지키고, 맡은 건 끝까지 해요.", "오래 볼수록 진가가 드러나는 사람이에요. 가끔은 계획 없는 하루를 보내 봐도 좋아요."], "s": ["늘 먹던 걸로 주세요", "그거 내가 할게", "이유를 정리해 보면 이래"], "g": "P", "b": "U"}, "U": {"e": "🧁", "c": "#c8a8ff", "n": "컵케이크형", "l": "작지만 개성이 뚜렷한 나만의 취향", "d": ["남들 다 하는 것보다 내 취향이 먼저인 타입이에요. 시즌 한정, 처음 보는 메뉴에 늘 끌려요.", "독특한 매력으로 기억에 남는 사람이에요. 내 취향을 함께 나눌 친구가 생기면 더 즐거워져요."], "s": ["이거 처음 보는 건데?", "난 이게 더 좋아", "여기 팝업 가 볼래?"], "g": "I", "b": "C"}}, "Q": [["힘든 하루 끝, 집에 오면?", [["따뜻한 물로 오래 씻기", "P"], ["시원한 거 하나 꺼내 먹기", "I"], ["친구한테 전화해서 하소연", "K"], ["할 일 마저 끝내고 쉬기", "C"]]], ["카페에 가면 나는?", [["늘 먹던 메뉴", "C"], ["처음 보는 시즌 메뉴", "U"], ["케이크 하나는 꼭", "K"], ["겨울에도 아이스 음료", "I"]]], ["친구 생일 선물은?", [["내가 고른 특이한 소품", "U"], ["실용적인 생필품", "C"], ["꽃이랑 손편지", "K"], ["다 같이 먹을 간식", "D"]]], ["사람 많은 자리에서 나는?", [["누구랑도 금방 친해짐", "D"], ["조용히 웃으며 듣는 편", "P"], ["할 말은 바로 하는 편", "I"], ["나만의 스타일로 눈에 띔", "U"]]], ["화가 나면?", [["바로 말하고 털어 버린다", "I"], ["혼자 삭이다 천천히 푼다", "P"], ["이유를 정리해서 말한다", "C"], ["단 거 먹고 잊는다", "K"]]], ["옷장에 제일 많은 건?", [["무난하고 오래 입는 옷", "C"], ["포인트 되는 개성 템", "U"], ["부드러운 니트랑 잠옷", "P"], ["화사한 색 옷", "K"]]], ["주말 계획은?", [["친구들 만나서 맛집", "D"], ["집에서 푹 쉬기", "P"], ["전시나 팝업 구경", "U"], ["운동하고 장 보기", "C"]]], ["연락 스타일은?", [["하트 이모티콘 듬뿍", "K"], ["용건만 짧게", "I"], ["단톡방 분위기 메이커", "D"], ["늦어도 다정하게 답장", "P"]]], ["친구들이 나한테 자주 하는 말은?", [["\"넌 진짜 믿음직해\"", "C"], ["\"넌 참 다정해\"", "K"], ["\"너 진짜 독특하다\"", "U"], ["\"너랑 있으면 편해\"", "D"]]], ["나에게 행복이란?", [["하고 싶은 말 다 하고 사는 것", "I"], ["좋아하는 사람들과 북적북적", "D"], ["따뜻한 이불 속", "P"], ["나만의 취향을 찾는 것", "U"]]]], "key": "desserttest-mine", "more": [{"u": "https://sws1077.github.io/lovecolor/", "e": "💗", "t": "나의 연애 컬러 테스트"}, {"u": "https://sws1077.github.io/tripstyle/", "e": "✈️", "t": "나의 여행 스타일 테스트"}, {"u": "https://sws1077.github.io/animaltest/", "e": "🐾", "t": "나와 닮은 동물 테스트"}]};
+const T = C.R, ORDER = C.order, Q = C.Q, KEY = C.key;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cv = k => `--c:${T[k].c}`;
+const moreHTML = () => `<div class="box" style="margin-top:12px"><h3>다른 테스트도 해 보기</h3><div class="more">${C.more.map(x=>`<a href="${x.u}"><span>${x.e}</span>${esc(x.t)}</a>`).join('')}</div></div>`;
+const foot = `<p class="foot">재미로 보는 테스트예요. 답은 서버에 저장되지 않아요.</p>`;
+
+const startHTML = () => `
+  <span class="tag">2분 테스트 · 질문 ${Q.length}개</span>
+  <h1>${C.h1}</h1>
+  <p class="lead">${C.lead}</p>
+  <div class="swatches">${ORDER.map(k=>`<div class="sw" style="background:${T[k].c};${cv(k)}">${T[k].e}</div>`).join('')}</div>
+  <button class="btn btn-main" data-act="go">${esc(C.btn)}</button>
+  <p class="meta">가입 없이 바로 · 결과는 친구에게 공유할 수 있어요</p>
+  ${moreHTML()}${foot}`;
+
+const qHTML = (i, picked) => `
+  <div class="top">
+    <button class="back" data-act="back" aria-label="이전으로">←</button>
+    <div class="prog"><i style="width:${i/Q.length*100}%"></i></div>
+    <span class="cnt">${i+1} / ${Q.length}</span>
+  </div>
+  <p class="qn">Q${i+1}</p>
+  <h2 class="qt">${esc(Q[i][0])}</h2>
+  <div class="opts">${Q[i][1].map((o,j)=>`<button class="opt${picked===j?' pick':''}" data-act="pick" data-j="${j}">${esc(o[0])}</button>`).join('')}</div>`;
+
+const resultHTML = (k, mode, mine) => {
+  const t = T[k];
+  const label = mode==='mine' ? C.mine : mode==='friend' ? C.friend : C.browse;
+  let again;
+  if (mode==='mine') again = `<button class="btn btn-sub" data-act="restart">테스트 다시 하기</button>`;
+  else if (mine) again = `<button class="btn btn-sub" data-act="mine">내 결과 다시 보기</button>`;
+  else again = `<button class="btn btn-main" data-act="restart">나도 테스트해 보기</button>`;
+  return `
+  <p class="rl">${esc(label)}</p>
+  <div class="hero" style="${cv(k)}">
+    <div class="orb">${t.e}</div>
+    <div class="rn">${esc(t.n)}</div>
+    <div class="rline">${esc(t.l)}</div>
+  </div>
+  <div class="box"><h3>나는 이런 사람</h3>${t.d.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+  <div class="box"><h3>${esc(C.say)}</h3><ul>${t.s.map(x=>`<li>"${esc(x)}"</li>`).join('')}</ul></div>
+  <div class="box"><h3>궁합</h3><div class="pair">
+    <div><b>${esc(C.good)}</b><i style="${cv(t.g)}">${T[t.g].e}</i><span>${esc(T[t.g].n)}</span></div>
+    <div><b>${esc(C.bad)}</b><i style="${cv(t.b)}">${T[t.b].e}</i><span>${esc(T[t.b].n)}</span></div>
+  </div></div>
+  ${mine ? `<button class="btn btn-main" data-act="share">내 결과 공유하기</button>` : ''}
+  ${again}
+  <div class="box" style="margin-top:12px"><h3>${esc(C.others)}</h3><div class="all">${ORDER.map(x=>`<button data-act="see" data-k="${x}" class="${x===(mine||k)?'me':''}" style="${cv(x)}"><i>${T[x].e}</i>${esc(T[x].n)}</button>`).join('')}</div></div>
+  ${moreHTML()}${foot}`;
+};
+
+const wrap = document.getElementById('wrap');
+let ans = [], cur = 0, busy = false, mine = null;
+
+const score = () => {
+  const c = {}, last = {};
+  ans.forEach((j, i) => { const k = Q[i][1][j][1]; c[k] = (c[k]||0) + 1; last[k] = i; });
+  return ORDER.reduce((best, k) => (c[k]||0) > (c[best]||0) || ((c[k]||0) === (c[best]||0) && (last[k] ?? -1) > (last[best] ?? -1)) ? k : best, ORDER[0]);
+};
+const draw = html => { wrap.innerHTML = html; window.scrollTo(0, 0); };
+const showStart = () => draw(startHTML());
+const showQ = () => draw(qHTML(cur, ans[cur]));
+const showR = (k, mode) => draw(resultHTML(k, mode, mine));
+const remember = k => { try { k ? sessionStorage.setItem(KEY, k) : sessionStorage.removeItem(KEY); } catch (e) {} };
+
+const toast = msg => { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); };
+const oldCopy = v => {
+  const ta = document.createElement('textarea'); ta.value = v; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta); toast(ok ? '링크를 복사했어요' : '주소창의 주소를 복사해 공유해 주세요');
+};
+const copyLink = v => navigator.clipboard ? navigator.clipboard.writeText(v).then(() => toast('링크를 복사했어요'), () => oldCopy(v)) : oldCopy(v);
+
+wrap.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'go' || act === 'restart') { ans = []; cur = 0; mine = null; remember(null); showQ(); }
+  else if (act === 'back') { if (busy) return; if (cur > 0) { cur--; showQ(); } else showStart(); }
+  else if (act === 'pick') {
+    if (busy) return; busy = true;
+    ans[cur] = +b.dataset.j; b.classList.add('pick');
+    setTimeout(() => {
+      busy = false;
+      if (cur < Q.length - 1) { cur++; showQ(); }
+      else { mine = score(); remember(mine); showR(mine, 'mine'); }
+    }, 220);
+  }
+  else if (act === 'see') { const k = b.dataset.k; showR(k, mine && k === mine ? 'mine' : 'browse'); }
+  else if (act === 'mine') showR(mine, 'mine');
+  else if (act === 'share') {
+    const url = location.origin + location.pathname + '?r=' + mine;
+    const text = C.share.replace('{n}', T[mine].n);
+    if (navigator.share) navigator.share({ title: C.title, text, url }).catch(err => { if (!err || err.name !== 'AbortError') copyLink(text + ' ' + url); });
+    else copyLink(text + ' ' + url);
+  }
+});
+
+const m = location.search.match(/[?&]r=([A-Z])(?:&|$)/);
+if (m && T[m[1]]) {
+  let saved = null; try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  if (saved === m[1]) { mine = saved; showR(saved, 'mine'); } else showR(m[1], 'friend');
+} else showStart();
+}
+</script>
+</body>
+</html>
